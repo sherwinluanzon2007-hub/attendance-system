@@ -1,0 +1,177 @@
+/* ===================================
+   GLOBAL RESET
+=================================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* ===================================
+   QR SCANNER
+=================================== */
+#reader{
+    width:100%;
+    border-radius:15px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.scan-frame{
+    border:3px dashed #007bff;
+    padding:10px;
+    border-radius:15px;
+}
+
+/* ===================================
+   FORM
+=================================== */
+.form-container{
+    display:none;
+    animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    border:none;
+    padding:14px;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.success{
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    background:#d4edda;
+    color:#155724;
+    text-align:center;
+    display:none;
+}
+
+/* ===================================
+   QR DISPLAY
+=================================== */
+.qr-box{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+/* ===================================
+   TABLE
+=================================== */
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#007bff;
+    color:white;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+table tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+@media(max-width:600px){
+
+    body{
+        padding:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    input,
+    button{
+        font-size:15px;
+    }
+}

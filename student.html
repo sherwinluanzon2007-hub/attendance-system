@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Attendance Scanner</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- HTML5 QR CODE -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Student Attendance</h1>
+        <p class="subtitle">
+            Scan the classroom QR Code
+        </p>
+
+        <!-- QR Scanner -->
+        <div id="scannerSection">
+            <div class="scan-frame">
+                <div id="reader"></div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-container" id="attendanceForm">
+
+            <div class="input-group">
+                <label>Student ID</label>
+                <input type="text" id="studentId">
+            </div>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName">
+            </div>
+
+            <div class="input-group">
+                <label>Section</label>
+                <input type="text" id="section">
+            </div>
+
+            <button id="submitBtn">
+                Submit Attendance
+            </button>
+
+            <div class="success" id="successMessage">
+                SUCCESSFULLY ADDED TO THE ATTENDANCE LIST.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const QR_TEXT = "ROOM-101-ATTENDANCE";
+
+let scanner = new Html5Qrcode("reader");
+
+/* ==================================
+   START REAR CAMERA AUTOMATICALLY
+================================== */
+
+function startScanner(){
+
+    scanner.start(
+        {
+            facingMode: {
+                exact: "environment"
+            }
+        },
+        {
+            fps:10,
+            qrbox:250
+        },
+        onScanSuccess
+    ).catch(err=>{
+        console.log(err);
+    });
+
+}
+
+/* ==================================
+   QR DETECTED
+================================== */
+
+function onScanSuccess(decodedText){
+
+    if(decodedText === QR_TEXT){
+
+        scanner.stop().then(()=>{
+
+            document.getElementById("scannerSection").style.display="none";
+
+            document.getElementById("attendanceForm").style.display="block";
+
+        });
+
+    }
+
+}
+
+startScanner();
+
+/* ==================================
+   SUBMIT ATTENDANCE
+================================== */
+
+document.getElementById("submitBtn")
+.addEventListener("click",()=>{
+
+    let studentId =
+    document.getElementById("studentId").value.trim();
+
+    let fullName =
+    document.getElementById("fullName").value.trim();
+
+    let section =
+    document.getElementById("section").value.trim();
+
+    if(!studentId || !fullName || !section){
+
+        alert("Please complete all fields.");
+        return;
+    }
+
+    let records =
+    JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+
+    let now = new Date();
+
+    let date =
+    now.toISOString().split("T")[0];
+
+    let time =
+    now.toLocaleTimeString();
+
+    records.push({
+        studentId,
+        fullName,
+        section,
+        date,
+        time
+    });
+
+    localStorage.setItem(
+        "attendanceRecords",
+        JSON.stringify(records)
+    );
+
+    document.getElementById("studentId").value="";
+    document.getElementById("fullName").value="";
+    document.getElementById("section").value="";
+
+    let success =
+    document.getElementById("successMessage");
+
+    success.style.display="block";
+
+});
+
+</script>
+
+</body>
+</html>

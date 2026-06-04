@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professor Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- QR GENERATOR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Professor Dashboard</h1>
+
+        <p class="subtitle">
+            Permanent Attendance QR Code
+        </p>
+
+        <div class="qr-box">
+            <div id="qrcode"></div>
+        </div>
+
+        <button id="downloadCSV">
+            Download To Excel (.CSV)
+        </button>
+
+        <br><br>
+
+        <h2>Today's Attendance</h2>
+
+        <div class="table-wrapper">
+
+            <table id="attendanceTable">
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Section</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ==================================
+   GENERATE PERMANENT QR
+================================== */
+
+new QRCode(
+    document.getElementById("qrcode"),
+    {
+        text:"ROOM-101-ATTENDANCE",
+        width:250,
+        height:250
+    }
+);
+
+/* ==================================
+   LOAD TODAY'S ATTENDANCE ONLY
+================================== */
+
+const today =
+new Date().toISOString().split("T")[0];
+
+let records =
+JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+
+let todaysRecords =
+records.filter(record =>
+record.date === today);
+
+const tbody =
+document.getElementById("tableBody");
+
+todaysRecords.forEach(record=>{
+
+    let row = `
+    <tr>
+        <td>${record.studentId}</td>
+        <td>${record.fullName}</td>
+        <td>${record.section}</td>
+        <td>${record.date}</td>
+        <td>${record.time}</td>
+    </tr>
+    `;
+
+    tbody.innerHTML += row;
+
+});
+
+/* ==================================
+   EXPORT CSV
+================================== */
+
+document.getElementById("downloadCSV")
+.addEventListener("click",()=>{
+
+    let csv =
+"Student ID,Full Name,Section,Date,Time\n";
+
+    todaysRecords.forEach(record=>{
+
+        csv +=
+`${record.studentId},
+${record.fullName},
+${record.section},
+${record.date},
+${record.time}\n`;
+
+    });
+
+    let blob =
+    new Blob(
+        [csv],
+        {
+            type:"text/csv"
+        }
+    );
+
+    let link =
+    document.createElement("a");
+
+    link.href =
+    URL.createObjectURL(blob);
+
+    link.download =
+    `attendance-${today}.csv`;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+});
+
+</script>
+
+</body>
+</html>
